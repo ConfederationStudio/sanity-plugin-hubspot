@@ -13,7 +13,10 @@ export const HUBSPOT_INLINE_CHAT_ID = 'hubspot-chat-inline'
 
 function whenChatReady(callback: (chat: HubSpotConversations) => void): void {
   const w = hubspotWindow()
-  if (w.HubSpotConversations) return callback(w.HubSpotConversations)
+  if (w.HubSpotConversations) {
+    callback(w.HubSpotConversations)
+    return
+  }
   w.hsConversationsOnReady ??= []
   w.hsConversationsOnReady.push(() => {
     if (w.HubSpotConversations) callback(w.HubSpotConversations)
