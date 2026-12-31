@@ -2,6 +2,8 @@
  * `sanity-plugin-hubspot`: the Studio's side. The site imports `sanity-plugin-hubspot/react` and
  * `sanity-plugin-hubspot/server` instead.
  */
+import '@sanity/ui/styles.css'
+
 export {hubspot} from './studio/plugin'
 export type {HubSpotPluginConfig} from './studio/config'
 export type {HubSpotFormCopy, HubSpotFormValue} from './studio/copies'

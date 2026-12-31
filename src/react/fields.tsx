@@ -202,7 +202,10 @@ function OptionsField({
   const chosen = fieldState.value === undefined ? undefined : many(fieldState.value)
   const toggle = (value: string, on: boolean) => {
     if (!fieldState.onChange) return
-    if (!multiple) return fieldState.onChange(value)
+    if (!multiple) {
+      fieldState.onChange(value)
+      return
+    }
     const current = chosen ?? []
     fieldState.onChange(on ? [...current, value] : current.filter((one) => one !== value))
   }
